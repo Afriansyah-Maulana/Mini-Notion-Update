@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  /* Ink — near-black, blue-tinted neutrals (replaces slate) */
+  --color-ink-50: #f1f4fc;
+  --color-ink-100: #e1e6f7;
+  --color-ink-200: #c5cdec;
+  --color-ink-300: #9aa6d4;
+  --color-ink-400: #7380b0;
+  --color-ink-500: #525e8c;
+  --color-ink-600: #3c4670;
+  --color-ink-700: #2a3257;
+  --color-ink-800: #181d3c;
+  --color-ink-900: #0e1228;
+  --color-ink-950: #060815;
+
+  /* Azure — primary electric-blue accent (replaces sky) */
+  --color-azure-200: #b9caff;
+  --color-azure-300: #8eabff;
+  --color-azure-400: #5e85ff;
+  --color-azure-500: #3b6dff;
+  --color-azure-600: #2952d6;
+  --color-azure-700: #1f3ea8;
+
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  background-color: var(--color-ink-950);
+  background-image:
+    radial-gradient(ellipse 900px 560px at 10% -10%, rgba(59, 109, 255, 0.22), transparent 60%),
+    radial-gradient(ellipse 650px 420px at 105% 5%, rgba(34, 211, 238, 0.14), transparent 60%),
+    radial-gradient(ellipse 750px 520px at 50% 130%, rgba(41, 82, 214, 0.18), transparent 60%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background-color: rgba(59, 109, 255, 0.35);
+  color: #f1f4fc;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-azure-400);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-color: var(--color-ink-700) transparent;
+  scrollbar-width: thin;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: var(--color-ink-700);
+  border-radius: 9999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-ink-600);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
